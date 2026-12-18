@@ -28,7 +28,7 @@ var spotifySearch = function(query, callback) {
         return res.json();
     }).then(function(data) {
         callback(null, data);
-    }, function(err) {
+    }).catch(function(err) {
         callback(err);
     });
 };
@@ -40,7 +40,7 @@ var inputValue = '';
 
 for (var i = 3; i < nodeArgs.length; i++) {
     if (i > 3 && i < nodeArgs.length) {
-        inputValue = inputValue + '+' + nodeArgs[i];
+        inputValue = inputValue + ' ' + nodeArgs[i];
     } else {
         inputValue += nodeArgs[i];
     }
@@ -58,7 +58,7 @@ var doIt = function() {
         checkInputValue();
         for (var i = 1; i < divideAndConquer.length; i++) {
             if (i > 2 && i < divideAndConquer.length) {
-                inputValue = inputValue + '+' + divideAndConquer[i];
+                inputValue = inputValue + ' ' + divideAndConquer[i];
             } else {
                 inputValue += divideAndConquer[i];
             };
@@ -104,9 +104,12 @@ var tweet = function() {
 //spotify-this-song
 var spot = function() {
     checkInputValue();
-    spotifySearch({ type: 'track,artist', query: inputValue.replace(/\+/g, ' '), limit: 1 }, function(err, data) {
+    spotifySearch({ type: 'track,artist', query: inputValue, limit: 1 }, function(err, data) {
         if (err) {
             return console.log('Error occured: ' + err);
+        }
+        if (!data.tracks || !data.tracks.items.length) {
+            return console.log('No Spotify results for "' + inputValue + '"');
         }
         console.log("======================================================================");
         //show Artist
@@ -130,7 +133,7 @@ var movie = function() {
     var apiKey = keys.imdbkeys.key;
     var queryUrl = "https://www.omdbapi.com/?" + new URLSearchParams({
         apikey: apiKey,
-        t: inputValue.replace(/\+/g, ' '),
+        t: inputValue,
         y: '',
         plot: 'short'
     });
@@ -174,7 +177,7 @@ var checkInputValue = function() {
 };
 //****BONUS appending to file
 var addTextFile = function() {
-    fs.appendFile('log.txt', action + "," + "'" + inputValue.replace(/\+/g, ' ') + "'" + "\n", function(err) {
+    fs.appendFile('log.txt', action + "," + "'" + inputValue + "'" + "\n", function(err) {
         if (err) {
             console.log(err);
         }
