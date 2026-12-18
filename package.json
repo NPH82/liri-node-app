@@ -17,10 +17,10 @@
   },
   "homepage": "https://github.com/NPH82/liri-node-app#readme",
   "dependencies": {
-    "fs": "0.0.1-security",
-    "node-spotify-api": "^1.0.7",
     "opn": "^5.1.0",
-    "request": "^2.81.0",
-    "twitter": "^1.7.1"
+    "twitter-api-v2": "^1.31.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
