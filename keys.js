@@ -1,15 +1,17 @@
+// API credentials come from environment variables, never from this file.
+// See .env.example for the names to set.
 exports.twitterkeys = {
-    consumer_key: "PqVOOkImRKmTxDNimZbTXle6r",
-    consumer_secret: "tr7iDUJxxxFejG0bPpdRuHbe85BQKoRj90M4W0bR0Gkk9C3N3m",
-    access_token_key: "898995324387295232-UdEagckt3EPDczNoROTQg09kMnnfs9R",
-    access_token_secret: "gqaGssKBX9XT5do53KmXOAFoyjQBh7r4wD5R2W67gKvDk"
+    consumer_key: process.env.TWITTER_CONSUMER_KEY,
+    consumer_secret: process.env.TWITTER_CONSUMER_SECRET,
+    access_token_key: process.env.TWITTER_ACCESS_TOKEN_KEY,
+    access_token_secret: process.env.TWITTER_ACCESS_TOKEN_SECRET
 };
 
 exports.spotifykeys = {
-    id: "062095b724cd497f99720ff198779144",
-    secret: "099863acc41849cfaff79ac6c9d5c1ff"
+    id: process.env.SPOTIFY_ID,
+    secret: process.env.SPOTIFY_SECRET
 };
 
 exports.imdbkeys = {
-    key: "40e9cece"
+    key: process.env.OMDB_API_KEY
 };
